@@ -1,5 +1,3 @@
-список помощников
-
 flask
 requests
 python-whois
