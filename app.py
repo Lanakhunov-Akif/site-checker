@@ -27,7 +27,7 @@ def check(A):
     elif A in trusted:
         risk=10
         lines.append("Сайт из списка проверенных")
-        elif created is None:
+    elif created is None:
         if A.endswith(".kz"):
             risk=50
             lines.append("Для сайтов .kz дату узнать не удаётся, оценка неточная")
