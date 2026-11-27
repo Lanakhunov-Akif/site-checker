@@ -11,7 +11,7 @@ def check(A):
     A=A.split("/")[0]
     parts=A.split(".")
     A=(".".join(parts[-2:]))
-    trusted=["tengrinews.kz","kaspi.kz"]
+    trusted=["kaspi.kz", "halykbank.kz", "egov.kz", "gov.kz", "kolesa.kz", "krisha.kz", "technodom.kz", "beeline.kz", "kcell.kz", "tele2.kz"]
     scam=["fake-kaspi-bonus.kz"]
     lines.append("Вы хотите проверить : " + A)
     try:
@@ -25,11 +25,15 @@ def check(A):
         risk=100
         lines.append("Сайт в списке мошеннических!")
     elif A in trusted:
-        risk=5
+        risk=10
         lines.append("Сайт из списка проверенных")
-    elif created is None:
-        risk=70
-        lines.append("Не удалось узнать дату создания сайта. Будьте осторожны!")
+        elif created is None:
+        if A.endswith(".kz"):
+            risk=50
+            lines.append("Для сайтов .kz дату узнать не удаётся, оценка неточная")
+        else:
+            risk=70
+            lines.append("Не удалось узнать дату создания сайта. Будьте осторожны!")
     else:
         lines.append(created.strftime("%d/%m/%Y"))
         now = datetime.now().date()  
