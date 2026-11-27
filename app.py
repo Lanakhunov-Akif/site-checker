@@ -64,8 +64,8 @@ def check(A):
     except:
         google_ok = False
         result = {}
-      if "error" in result:
-        google_ok = False
+        if "error" in result:
+            google_ok = False
     if "matches" in result:
         risk = 100
         lines.append("Google считает этот сайт опасным!")
