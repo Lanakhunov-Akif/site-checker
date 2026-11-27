@@ -64,6 +64,8 @@ def check(A):
     except:
         google_ok = False
         result = {}
+      if "error" in result:
+        google_ok = False
     if "matches" in result:
         risk = 100
         lines.append("Google считает этот сайт опасным!")
@@ -71,6 +73,8 @@ def check(A):
         risk = 100
     if google_ok == False:
         lines.append("Проверка Google не удалась, оценка может быть неточной")
+    if google_ok == True and "matches" not in result:
+        lines.append("База Google: сайт не найден в списках опасных")
     lines.append("оценка риска " + str(risk) + " из 100")
     if risk >= 70:
         lines.append("Итог: высокий риск, не доверяйте этому сайту")
